@@ -43,14 +43,16 @@ local function fn_64(arg_55)
     return ("rbxthumb://type=Asset&id=" .. v58 .. "&w=420&h=420")
 end
 local v65 = fn_64("111413665419179")
-if gethui then
-    local v66 = gethui()
-else
+local v66 = v15
+if type(gethui) == "function" then
+    local v66_ok, v66_result = pcall(gethui)
+    if v66_ok and v66_result then
+        v66 = v66_result
+    end
 end
 local up_67 = "JenAntiHitGui"
-local v68 = gethui:FindFirstChild(up_67)
+local v68 = v66:FindFirstChild(up_67)
 if v68 then
-    v68 = gethui.JenAntiHitGui
     local v69 = v68:Destroy()
 end
 v68 = false
@@ -191,7 +193,7 @@ v90 = v90.ZIndexBehavior
 v90 = v90.Global
 v113.ZIndexBehavior = v90
 v113.DisplayOrder = 1000
-v113.Parent = gethui
+v113.Parent = v66
 v90 = Instance
 v90 = v90.new
 local v114 = v90("TextButton")

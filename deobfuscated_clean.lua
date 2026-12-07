@@ -45,8 +45,10 @@ end
 local v65 = fn_64("111413665419179")
 local v66 = v15
 if type(gethui) == "function" then
-    local v66_ok, v66_result = pcall(gethui)
-    if v66_ok and v66_result then
+    local v66_ok, v66_result = pcall(function()
+        return gethui()
+    end)
+    if v66_ok and typeof(v66_result) == "Instance" then
         v66 = v66_result
     end
 end

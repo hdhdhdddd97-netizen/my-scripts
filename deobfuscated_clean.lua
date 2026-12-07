@@ -44,14 +44,6 @@ local function fn_64(arg_55)
 end
 local v65 = fn_64("111413665419179")
 local v66 = v15
-if type(gethui) == "function" then
-    local v66_ok, v66_result = pcall(function()
-        return gethui()
-    end)
-    if v66_ok and typeof(v66_result) == "Instance" then
-        v66 = v66_result
-    end
-end
 local up_67 = "JenAntiHitGui"
 local v68 = v66:FindFirstChild(up_67)
 if v68 then
